@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totem de Pedidos - Restaurante</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="welcome-container">
+            <div class="restaurant-logo">
+                <div class="logo-icon">🍽️</div>
+                <h1>Restaurante Panela Velha</h1>
+            </div>
+            <div class="welcome-message">
+                <h2>Bem-vindo ao nosso Totem de Pedidos!</h2>
+                <p>Panela velha é que faz comida boa!</p>
+                <div class="current-time" id="current-time"></div>
+            </div>
+            <button class="start-order-btn" onclick="startOrder()">
+                Iniciar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Ordering Screen -->
+    <div id="ordering-screen" class="screen">
+        <!-- Header -->
+        <header class="kiosk-header">
+            <button class="home-btn" onclick="goHome()">🏠 Início</button>
+            <h1>Restaurante Panela Velha</h1>
+            <div class="cart-summary" onclick="toggleCart()">
+                🛒 <span id="cart-count">0</span> itens - R$ <span id="cart-total">0,00</span>
+            </div>
+        </header>
+
+        <!-- Progress Indicator -->
+        <div class="progress-indicator">
+            <div class="progress-step active" data-step="1">
+                <span class="step-number">1</span>
+                <span class="step-label">Escolher Itens</span>
+            </div>
+           
+            <div class="progress-step" data-step="3">
+                <span class="step-number">2</span>
+                <span class="step-label">Pagamento</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Menu Categories -->
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="pratos" onclick="showCategory('pratos')">
+                    🍽️ Pratos Principais
+                </button>
+                <button class="category-btn" data-category="acompanhamentos" onclick="showCategory('acompanhamentos')">
+                    🥗 Acompanhamentos
+                </button>
+                <button class="category-btn" data-category="bebidas" onclick="showCategory('bebidas')">
+                    🥤 Bebidas
+                </button>
+                <button class="category-btn" data-category="sobremesas" onclick="showCategory('sobremesas')">
+                    🍰 Sobremesas
+                </button>
+                <button class="category-btn" data-category="combos" onclick="showCategory('combos')">
+                    🎯 Combos
+                </button>
+            </div>
+
+            <!-- Menu Items -->
+            <div class="menu-items" id="menu-items">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+        </main>
+
+        <!-- Shopping Cart Sidebar -->
+        <div class="cart-sidebar" id="cart-sidebar">
+            <div class="cart-header">
+                <h3>Seu Pedido</h3>
+                <button class="close-cart" onclick="toggleCart()">✕</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <div class="empty-cart">
+                    <p>Seu carrinho está vazio</p>
+                    <p>Adicione itens do menu para começar</p>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="coupon-section">
+                    <input type="text" id="coupon-input" placeholder="Código do cupom">
+                    <button onclick="applyCoupon()">Aplicar</button>
+                </div>
+                <div class="cart-totals">
+                    <div class="subtotal">
+                        Subtotal: R$ <span id="subtotal">0,00</span>
+                    </div>
+                    <div class="discount" id="discount-line" style="display: none;">
+                        Desconto: -R$ <span id="discount-amount">0,00</span>
+                    </div>
+                    <div class="total">
+                        Total: R$ <span id="total">0,00</span>
+                    </div>
+                </div>
+                <button class="checkout-btn" onclick="proceedToPayment()" disabled>
+                    Finalizar Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Screen -->
+    <div id="payment-screen" class="screen">
+        <div class="payment-container">
+            <h2>Escolha a forma de pagamento</h2>
+            <div class="payment-methods">
+                <button class="payment-method" onclick="selectPayment('card')">
+                    <div class="payment-icon">💳</div>
+                    <div class="payment-label">Cartão</div>
+                </button>
+                <button class="payment-method" onclick="selectPayment('pix')">
+                    <div class="payment-icon">📱</div>
+                    <div class="payment-label">PIX</div>
+                </button>
+                <button class="payment-method" onclick="selectPayment('cash')">
+                    <div class="payment-icon">💵</div>
+                    <div class="payment-label">Dinheiro</div>
+                </button>
+            </div>
+            <button class="back-btn" onclick="backToCart()">← Voltar ao Carrinho</button>
+        </div>
+    </div>
+
+    <!-- Payment Processing Screen -->
+    <div id="processing-screen" class="screen">
+        <div class="processing-container" id="processing-container">
+            <!-- Content will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Receipt Screen -->
+    <div id="receipt-screen" class="screen">
+        <div class="receipt-container">
+            <div class="receipt" id="receipt">
+                <!-- Receipt content will be populated by JavaScript -->
+            </div>
+            <div class="receipt-actions">
+                <button class="new-order-btn" onclick="startNewOrder()">Novo Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customization Modal -->
+    <div id="customization-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="customization-title">Personalizar Pedido</h3>
+                <button class="close-modal" onclick="closeCustomization()">✕</button>
+            </div>
+            <div class="modal-body" id="customization-body">
+                <!-- Customization options will be populated by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeCustomization()">Cancelar</button>
+                <button class="confirm-btn" onclick="confirmCustomization()">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
